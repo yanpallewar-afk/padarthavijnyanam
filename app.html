@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Padartha Vijnanam ATP 2027-28</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;font-size:13px;color:#111;background:#f5f7fa;line-height:1.4}
+header{background:#1f4e79;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+header h1{font-size:14px}
+header .sub{font-size:10px;opacity:.85}
+nav{background:#fff;border-bottom:1px solid #ddd;display:flex;overflow-x:auto}
+nav button{background:none;border:none;padding:9px 11px;font-size:11.5px;color:#1f4e79;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;font-weight:500}
+nav button.active{color:#1f4e79;border-bottom-color:#1f4e79;font-weight:700}
+main{padding:10px;max-width:1100px;margin:0 auto}
+h2{font-size:15px;color:#1f4e79;margin-bottom:6px}
+h3{font-size:13px;color:#1f4e79;margin:6px 0 4px}
+.card{background:#fff;border:1px solid #e0e6ed;border-radius:6px;padding:9px 11px;margin-bottom:8px}
+.today-card{border-left:4px solid #198754;background:#f0f9f2}
+.next-card{border-left:4px solid #0d6efd;background:#f0f6ff}
+.btn{display:inline-block;padding:5px 10px;border:none;border-radius:4px;background:#1f4e79;color:#fff;font-size:11px;cursor:pointer;margin:2px 4px 2px 0;font-weight:500}
+.btn.sec{background:#6c757d}.btn.ok{background:#198754}.btn.dan{background:#dc3545}.btn.warn{background:#fd7e14}.btn.sm{padding:3px 7px;font-size:10.5px}
+input,select,textarea{font-family:inherit;font-size:12px;padding:5px 7px;border:1px solid #ccd2d9;border-radius:4px;width:100%;margin-bottom:5px;background:#fff}
+label{display:block;font-size:11px;color:#555;margin-bottom:2px;font-weight:600}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.row>div{flex:1;min-width:120px}
+.tag{display:inline-block;padding:1px 5px;border-radius:8px;font-size:9.5px;font-weight:700}
+.tag.LH{background:#e7f1ff;color:#1f4e79}.tag.NLH{background:#fff3cd;color:#856404}
+.tag.I{background:#d1e7dd;color:#0f5132}.tag.II{background:#f8d7da;color:#842029}
+.tag.done{background:#d4edda;color:#155724}.tag.pend{background:#fff3cd;color:#856404}
+.tag.hi{background:#d4edda;color:#155724}.tag.med{background:#fff3cd;color:#856404}.tag.lo{background:#f8d7da;color:#842029}
+.list-item{display:flex;justify-content:space-between;align-items:center;padding:6px 9px;background:#fff;border:1px solid #e0e6ed;border-radius:6px;margin-bottom:5px;cursor:pointer;gap:6px}
+.list-item:hover{background:#f8fafc}
+.list-item .info{flex:1;min-width:0}
+.list-item .title{font-weight:600;font-size:12.5px}
+.list-item .sub{font-size:10.5px;color:#666;margin-top:1px}
+.empty{text-align:center;color:#888;padding:16px;font-size:12px}
+.mcq{background:#fff;border:1px solid #e0e6ed;border-radius:5px;padding:8px;margin:5px 0}
+.mcq .q{font-weight:600;font-size:12px;margin-bottom:5px}
+.mcq .opt{display:block;padding:3px 7px;margin:2px 0;border-radius:3px;font-size:11.5px;border:1px solid #e0e6ed;background:#fafbfc}
+.mcq .opt.correct{background:#d4edda;border-color:#198754;font-weight:600}
+.mcq .opt.wrong{background:#f8d7da;border-color:#dc3545}
+.mcq .opt label{cursor:pointer;display:block;margin:0;font-weight:400;color:#111;font-size:11.5px}
+.mcq .exp{margin-top:5px;padding:5px 7px;background:#fff8e1;border-left:3px solid #f0a500;font-size:11px}
+details{margin:5px 0}
+details summary{cursor:pointer;font-weight:600;color:#1f4e79;padding:4px 0;font-size:12px}
+.tl{background:#f8fafc;border-left:3px solid #2e75b6;padding:6px 9px;margin:5px 0;font-size:11.5px;white-space:pre-wrap}
+.slide{background:#fff;border:1px solid #e0e6ed;border-radius:4px;padding:6px 9px;margin:4px 0}
+.slide .st{font-weight:700;color:#1f4e79;font-size:12px;margin-bottom:3px}
+.slide ul{margin-left:14px;font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{background:#1f4e79;color:#fff;padding:3px;text-align:left}
+td{padding:3px;border-bottom:1px solid #eee}
+#login{position:fixed;inset:0;background:linear-gradient(135deg,#1f4e79,#2e75b6);color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:20px;text-align:center;z-index:1000}
+#login h1{font-size:20px;margin-bottom:6px;color:#fff}
+#login p{font-size:11px;opacity:.9;margin:2px 0}
+#login button{background:#fff;color:#1f4e79;border:none;padding:11px 24px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;margin:6px;min-width:200px}
+#login button:hover{background:#f0f6ff}
+#login input{padding:8px 12px;border-radius:6px;border:none;font-size:13px;width:220px;margin:4px;text-align:center}
+#err{background:#fee;border:2px solid #c00;color:#900;padding:8px;margin:8px;font-family:monospace;font-size:11px;white-space:pre-wrap;display:none}
+.badge{background:#198754;color:#fff;padding:1px 6px;border-radius:8px;font-size:9px;font-weight:700}
+.lp-table{width:100%;font-size:11px}
+.lp-table td{padding:3px 5px;vertical-align:top;border-bottom:1px solid #eef}
+.lp-table td:first-child{font-weight:700;width:110px;color:#1f4e79}
+.stars{font-size:22px;letter-spacing:2px}
+@media print{header,nav,.btn,#login{display:none}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <h1>Padartha Vijnanam ATP</h1>
+  <p>AyUG-PV - Batch 2027-28</p>
+  <p style="margin-top:6px;">Dr. Sushilkumar Yanpallewar<br>Samhita Siddhant evam Sanskritam<br>Vidarbha Ayurved Mahavidyalaya, Amravati</p>
+  <div style="margin-top:20px;">
+    <div style="margin-bottom:10px;">
+      <p style="font-size:10.5px;margin-bottom:4px;">For Students - enter your Roll No:</p>
+      <input id="loginRoll" placeholder="e.g., 1, 2, 3...">
+    </div>
+    <button onclick="login('student')">🎓 Student View</button>
+    <button onclick="login('teacher')">👨‍🏫 Teacher View</button>
+  </div>
+  <p style="margin-top:14px;font-size:10px;">Teacher default password: admin123</p>
+</div>
+
+<header>
+  <div><h1>Padartha Vijnanam ATP 2027-28 <span class="badge">Batch 2027-28</span></h1>
+  <div class="sub" id="subTitle">Dr. Sushilkumar Yanpallewar</div></div>
+  <div class="sub" id="todayTag"></div>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<div id="err"></div>
+
+<script>window.onerror=function(m,s,l,c,e){var b=document.getElementById("err");if(b){b.style.display="block";b.textContent="ERROR: "+m+"\nLine: "+l+"\n"+(e&&e.stack?e.stack:"");}};</script>
+<script src="atp1.js"></script>
+<script src="atp2.js"></script>
+<script src="lp.js"></script>
+<script src="mcq1.js"></script>
+<script src="mcq2.js"></script>
+<script src="core.js"></script>
+<script src="vt.js"></script>
+<script src="vtr.js"></script>
+<script src="vs.js"></script>
+<script src="logbook.js"></script>
+<script>try{load();if(state.role){document.getElementById("login").style.display="none";render();}}catch(e){var b=document.getElementById("err");if(b){b.style.display="block";b.textContent="INIT: "+e.message;}}</script>
+</body>
+</html>
